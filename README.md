@@ -37,6 +37,17 @@ The input must be the final v2 data archive; its SHA256 is checked automatically
 
 After a successful reproduction run, copy its five executed `.ipynb` files from the reported output directory into `notebooks/` before committing refreshed results. Preserve their outputs. For interactive work, run `make notebooks`. To run the tests alone, use `make test`. To resume an interrupted run, pass `--output <original-output-directory> --resume` to the reproduction script; source code, inputs, and dependencies must match. See the [complete instructions and limitations](docs/REPRODUCIBILITY.md).
 
+## Three-bank empirical calibration
+
+The supplementary experiment measures simultaneous interval coverage and target confirmation on the Mage, Paladin, and Warrior validation-01 menus. To rebuild the tables with this checkout, set `ROUND3_BUNDLE` to the extracted Round 3 results directory and run the following from the repository root.
+
+```bash
+source scripts/env.sh
+ROUND3_SOURCE_ROOT="$PWD" bash "$ROUND3_BUNDLE/reproduce.sh" summary "$WOWFS_WORK_ROOT/round3-summary"
+```
+
+For dependency versions, the independent audit, and a full replay from the original paired observations, see the [calibration reproduction guide](scripts/supplement_round3/REPRODUCE.md).
+
 ## Code and evidence layout
 
 ```text
